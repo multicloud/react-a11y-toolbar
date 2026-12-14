@@ -44,7 +44,7 @@ export const features: FeatureDef[] = [
   { id: "highContrast", icon: "contrast", labelKey: "highContrast", group: "color", exclusiveGroup: "contrast" },
   { id: "highSaturation", icon: "palette", labelKey: "highSaturation", group: "color", exclusiveGroup: "saturation" },
   { id: "lowSaturation", icon: "invert_colors", labelKey: "lowSaturation", group: "color", exclusiveGroup: "saturation" },
-  { id: "monochrome", icon: "filter_b_and_w", labelKey: "monochrome", group: "color" },
+  { id: "monochrome", icon: "filter_b_and_w", labelKey: "monochrome", group: "color", exclusiveGroup: "saturation" },
   // Navigation aids
   { id: "readingGuide", icon: "horizontal_rule", labelKey: "readingGuide", group: "navigation" },
   { id: "stopAnimations", icon: "motion_photos_off", labelKey: "stopAnimations", group: "navigation" },

@@ -313,6 +313,7 @@ function MyComponent() {
 | `locale` | `string` | `"en"` | Current locale code |
 | `translations` | `Partial<AccessibilityTranslations>` | — | Override any translation string |
 | `langMap` | `Record<string, string>` | `{ en: "en-US", he: "he-IL" }` | Locale to BCP 47 map for speech synthesis |
+| `statementUrl` | `string` | - | Optional link to your accessibility statement, shown in the panel footer |
 
 ### `getA11yHydrationScript(storageKey?, defaultFontSize?)`
 
