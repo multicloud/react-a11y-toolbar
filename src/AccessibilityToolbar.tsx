@@ -10,6 +10,7 @@ interface AccessibilityToolbarProps {
   locale?: string;
   translations?: Partial<AccessibilityTranslations>;
   langMap?: Record<string, string>;
+  statementUrl?: string;
 }
 
 const DEFAULT_LANG_MAP: Record<string, string> = { en: "en-US", he: "he-IL" };
@@ -19,7 +20,7 @@ const HOVER_DEBOUNCE_MS = 400;
 const KEEP_ALIVE_INTERVAL_MS = 5000;
 const READABLE_SELECTORS = "a, button, input, select, textarea, h1, h2, h3, h4, h5, h6, p, li, label, img";
 
-export function AccessibilityToolbar({ locale = "en", translations, langMap }: AccessibilityToolbarProps) {
+export function AccessibilityToolbar({ locale = "en", translations, langMap, statementUrl }: AccessibilityToolbarProps) {
   const t = { ...defaultTranslations, ...translations };
   const config = useAccessibilityConfig();
   const { settings, fontSize, activeProfile, mounted, toggleFeature, setFontSize, applyProfile, resetAll } = useAccessibility();
@@ -130,6 +131,8 @@ export function AccessibilityToolbar({ locale = "en", translations, langMap }: A
       <button
         onClick={() => setIsOpen(true)}
         aria-label={t.openMenu}
+        aria-haspopup="dialog"
+        aria-expanded={isOpen}
         className={`a11y-trigger-btn a11y-trigger-btn--${dir}`}
       >
         <span className="material-symbols-outlined" style={{ fontSize: "1.5rem" }} aria-hidden="true">
@@ -175,8 +178,14 @@ export function AccessibilityToolbar({ locale = "en", translations, langMap }: A
                     <button
                       key={profile.id}
                       onClick={() => applyProfile(profile.id)}
+                      aria-pressed={activeProfile === profile.id}
                       className={`a11y-profile-btn${activeProfile === profile.id ? " a11y-profile-btn--active" : ""}`}
                     >
+                      {activeProfile === profile.id && (
+                        <span className="material-symbols-outlined a11y-profile-check" aria-hidden="true">
+                          check
+                        </span>
+                      )}
                       <span className="material-symbols-outlined a11y-profile-icon" aria-hidden="true">
                         {profile.icon}
                       </span>
@@ -233,7 +242,7 @@ export function AccessibilityToolbar({ locale = "en", translations, langMap }: A
                   >
                     <span className="material-symbols-outlined" style={{ fontSize: "1.125rem" }} aria-hidden="true">text_decrease</span>
                   </button>
-                  <span className="a11y-font-size-display">
+                  <span className="a11y-font-size-display" aria-live="polite">
                     {Math.round(fontSize * 100)}%
                   </span>
                   <button
@@ -249,6 +258,11 @@ export function AccessibilityToolbar({ locale = "en", translations, langMap }: A
             </div>
 
             <div className="a11y-panel-footer">
+              {statementUrl && (
+                <a href={statementUrl} className="a11y-statement-link">
+                  {t.statementLabel}
+                </a>
+              )}
               <button
                 onClick={resetAll}
                 className="a11y-reset-btn"
